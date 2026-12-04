@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Security problem
-    url: https://github.com/Dsz0307/duefin/security/advisories/new
+    url: https://github.com/dsz404/duefin/security/advisories/new
     about: Please report security problems privately here, not as a public issue.
