@@ -3,10 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Third-party notice: this page embeds a Latin subset of the Inter typeface.
-     Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter).
-     Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
-     Full license text: see OFL-Inter.txt and THIRD-PARTY-NOTICES.md in the project repository. -->
+<!--
+Dorsal
+
+MIT License
+
+Copyright (c) 2026 Dsz0307
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+==========================================================
+Third-party notice: this page embeds a Latin subset of the Inter typeface.
+Its license follows.
+==========================================================
+
+Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+==========================================================
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+==========================================================
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting – in part or in whole – any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Dorsal - Free Private Invoice Maker (No Sign-Up)</title>
@@ -183,7 +303,9 @@
     .bar, .intro, .faq, .legal, .legalbar, #form { display:none !important; }
     main { display:block; padding:0; max-width:none; }
     #invoice { box-shadow:none; padding:0; min-height:0; max-width:none; }
-    .made { margin-top:20px; }
+    .made { margin-top:8px; break-before:avoid; }
+    .notes:empty { display:none; }
+    .totwrap, .totals, tr, .parties { break-inside:avoid; }
   }
 </style>
 </head>
@@ -266,12 +388,12 @@
       <div id="iosHint" class="small" hidden>A menu will open. Tap Save to Files, pick a folder, then tap Save.</div>
       <div class="row" style="margin-top:4px"><button id="printBtn" class="linkbtn" type="button">Print instead</button></div>
       <label class="check"><input type="checkbox" id="creditOn" checked> Add a small "Made with Dorsal" line to the invoice. It helps other people find this free tool, but you can turn it off.</label>
-      <p class="small">Check every invoice before you send it. Dorsal is not tax, legal or accounting advice, and you are responsible for following the rules that apply to you. <a href="#terms">Terms</a></p>
+      <p class="small">Check every invoice before you send it. Dorsal is not tax, legal or accounting advice, and you are responsible for following the rules that apply to you. <a href="#terms">Disclaimer</a></p>
     </section>
 
     <section id="remindSec">
       <h2>Remind a client to pay</h2>
-      <p class="hint">Pick how late the invoice is, add a few details, and copy the message. These details are forgotten when you refresh.</p>
+      <p class="hint">Pick how late the invoice is, add a few details, and copy the message. Your sign-off is only remembered if you turn on “Remember my details” below.</p>
       <button class="linkbtn" id="remFromForm" type="button">Fill from the invoice above</button>
       <div class="two">
         <div><label for="remClient">Client name</label><input id="remClient" maxlength="80" autocomplete="off" autocapitalize="words" autocorrect="off" enterkeyhint="next"></div>
@@ -304,7 +426,7 @@
 
     <section>
       <h2>Saved invoices</h2>
-      <div id="histPro">
+      <div id="histBox">
         <p class="hint">Optional. Turn these on to keep a private history of your invoices on this device and remember your details, so you don't retype them. Nothing is sent anywhere, and you can export a backup file.</p>
         <label class="check"><input type="checkbox" id="keepOn"> Keep my invoices on this device</label>
         <label class="check"><input type="checkbox" id="rememberOn"> Remember my details (name, address, logo, notes, tax, sign-off, your own wordings)</label>
@@ -381,7 +503,7 @@
 <section class="faq legal" id="legal" aria-labelledby="legalT">
   <h2 id="legalT">Legal and privacy</h2>
 <details id="privacy"><summary>Privacy</summary>
-<p>Everything you type into an invoice, including your details, your clients' details, amounts, logos, notes and reminder messages, stays in your browser. It is not sent to the people who made Dorsal or stored on a server. There are no accounts, no analytics, no advertising and no tracking cookies.</p>
+<p>Everything you type into an invoice, including your details, your clients' details, amounts, logos, notes and reminder messages, stays in your browser. It is not sent to the people who made Dorsal or stored on a server. There are no accounts, no analytics, no advertising and no cookies.</p>
 <p>If an invoice includes your client's name or address, you are responsible for handling that data lawfully. Dorsal only formats it on your own device.</p>
 <p>If you tap the WhatsApp reminder button, your message text, and the phone number if you entered one, go to WhatsApp's website. Email and Text only open your own apps. The company that serves this page may keep ordinary server logs (such as your IP address and the time of your visit).</p>
 </details>
@@ -404,8 +526,8 @@
 </details>
 
 <details id="licenses"><summary>Licenses</summary>
-<p>Dorsal is released under the MIT license. The full text is in the LICENSE file of the project's source code.</p>
-<p>Dorsal embeds the Inter typeface, Copyright (c) 2016 The Inter Project Authors (<a href="https://github.com/rsms/inter" target="_blank" rel="noopener">github.com/rsms/inter</a>), used under the SIL Open Font License, Version 1.1. The font is provided "as is", without warranty. The full license text is published at <a href="https://openfontlicense.org" target="_blank" rel="noopener">openfontlicense.org</a> and is included with the source code as OFL-Inter.txt. Inter is not sold by itself and is not modified here apart from being embedded in the page.</p>
+<p>Dorsal is released under the MIT license. The full text is in the <a href="LICENSE">LICENSE</a> file of the project's source code, and at the top of this page's source.</p>
+<p>Dorsal embeds the Inter typeface, Copyright (c) 2016 The Inter Project Authors (<a href="https://github.com/rsms/inter" target="_blank" rel="noopener">github.com/rsms/inter</a>), used under the SIL Open Font License, Version 1.1. The font is provided "as is", without warranty. The full license text is published at <a href="https://openfontlicense.org" target="_blank" rel="noopener">openfontlicense.org</a> and is included with the source code as <a href="OFL-Inter.txt">OFL-Inter.txt</a>, and at the top of this page's source. Inter is not sold by itself and is not modified here apart from being embedded in the page.</p>
 </details>
 </section>
 
@@ -579,7 +701,7 @@ function preview() {
   $("pvMeta").innerHTML =
     `<dt>${esc(dt)} no.</dt><dd>${esc($("invNum").value)}</dd>` +
     `<dt>Issued</dt><dd>${esc(niceDate($("invDate").value))}</dd>` +
-    `<dt>Due</dt><dd>${esc(niceDate($("dueDate").value))}</dd>`;
+    ($("dueDate").value ? `<dt>Due</dt><dd>${esc(niceDate($("dueDate").value))}</dd>` : "");
   $("pvItems").innerHTML = items.map(it =>
     `<tr><td>${esc(it.desc)}</td><td class="r">${esc(fmtQty(it.qty))}</td><td class="r">${esc(fmtRate(it.rate, $("cur").value))}</td><td class="r">${esc(money(lineAmt(it)))}</td></tr>`
   ).join("");
@@ -939,7 +1061,7 @@ async function buildPdf() {
   const isInv = d.docType === "Invoice";
   text(d.docType, R, TOP + 22, 26, true, INK, "r");
   let my = TOP + 44;
-  const metaRows = [[d.docType + " no.", d.invNum], ["Issued", niceDate(d.invDate)], ["Due", niceDate(d.dueDate)]];
+  const metaRows = [[d.docType + " no.", d.invNum], ["Issued", niceDate(d.invDate)]].concat(d.dueDate ? [["Due", niceDate(d.dueDate)]] : []);
   const labelX = R - Math.max(100, Math.max(...metaRows.map(r => strW(r[1], 9.5, true))) + 14);      // widen the gap for long numbers
   metaRows.forEach(([k, v]) => {
     text(k, labelX, my, 9, false, SLATE, "r"); text(v, R, my, 9.5, true, INK, "r"); my += 13;
@@ -1061,7 +1183,7 @@ function pdfName() {
 $("saveBtn").addEventListener("click", async () => {
   const msg = $("dlMsg"); msg.className = "msg"; msg.textContent = "";
   if ($("saveBtn").disabled) return;               // ignore double-clicks while the PDF is being made
-  if (!items.some(it => it.desc.trim())) { msg.textContent = "Add at least one line item first."; msg.className = "msg err"; return; }
+  if (!items.some(it => it.desc.trim())) { msg.textContent = items.some(it => Number(it.rate)) ? "Add a description to your line item first." : "Add at least one line item first."; msg.className = "msg err"; return; }
   $("saveBtn").disabled = true;
   try {
     const name = pdfName();
@@ -1706,7 +1828,7 @@ updateStatus();
 
 /* ---------- open the legal text a link points to ---------- */
 function openLegalTarget() {
-  const id = decodeURIComponent(location.hash.slice(1));
+  let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }   // a malformed # in the address is ignored
   const el = id && document.getElementById(id);
   if (!el || el.tagName !== "DETAILS") return;
   el.open = true;
