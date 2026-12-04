@@ -1,0 +1,11 @@
+name: Idea or feature request
+description: Suggest something
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and why?
+      description: Tell me what you are trying to get done. Remember the project promise (nothing leaves your browser), so ideas that need a server or tracking are unlikely.
+    validations:
+      required: true
