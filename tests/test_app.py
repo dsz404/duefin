@@ -1,4 +1,4 @@
-"""Browser tests for Dorsal. Run:  python3 tests/test_app.py
+"""Browser tests for Duefin. Run:  python3 tests/test_app.py
 Needs Playwright (pip install playwright) and a Chrome/Chromium. Set CHROME_PATH to use a specific browser."""
 import asyncio, json, os, sys, pathlib, tempfile
 from playwright.async_api import async_playwright
@@ -47,7 +47,7 @@ async def run():
         body = await pg.evaluate("document.documentElement.innerText + document.title")
         for word in ["Gumroad", "Inkvoice", "license key", "Unlock Pro", "[OWNER", "[SUPPORT"]:
             chk("no leftover text: " + word, word.lower() not in body.lower())
-        chk("brand is Dorsal", (await pg.inner_text(".brand")) == "Dorsal")
+        chk("brand is Duefin", (await pg.inner_text(".brand")) == "Duefin")
         for h in ["privacy", "storage", "terms", "licenses"]:
             chk("legal section exists: " + h, await pg.locator("details#" + h).count() == 1)
         chk("old Pro elements are gone", await pg.locator("#proBtn, #proModal, #verifyBtn, #histFree, .protag").count() == 0)
@@ -58,7 +58,7 @@ async def run():
         await pg.uncheck("#autoClear")
         name, pdf = await download_pdf(pg)
         chk("PDF made", pdf.startswith(b"%PDF"))
-        chk("PDF has the credit line by default", b"Made with Dorsal" in pdf)
+        chk("PDF has the credit line by default", b"Made with Duefin" in pdf)
         await pg.uncheck("#creditOn")
         chk("credit hidden in preview when switched off", not await pg.is_visible("#madeWith"))
         name, pdf = await download_pdf(pg)
@@ -87,9 +87,9 @@ async def run():
         async with pg.expect_download() as d:
             await pg.click("#exportBtn")
         dl = await d.value
-        chk("backup file is named dorsal-backup-...", dl.suggested_filename.startswith("dorsal-backup-") and dl.suggested_filename.endswith(".json"))
+        chk("backup file is named duefin-backup-...", dl.suggested_filename.startswith("duefin-backup-") and dl.suggested_filename.endswith(".json"))
         data = json.loads(pathlib.Path(await dl.path()).read_text())
-        chk("backup says app=dorsal and holds 1 invoice", data["app"] == "dorsal" and len(data["invoices"]) == 1)
+        chk("backup says app=duefin and holds 1 invoice", data["app"] == "duefin" and len(data["invoices"]) == 1)
         tmp = pathlib.Path(tempfile.mkdtemp())
         async def try_import(app_tag, ids):
             f = tmp / (app_tag + ".json")
@@ -103,7 +103,8 @@ async def run():
             return await pg.locator("#histList li").count() - before
         chk("import of an older Inkvoice backup works", await try_import("inkvoice", [1]) == 1)
         chk("import of an older Billpad backup works", await try_import("billpad", [2]) == 1)
-        chk("import of a Dorsal backup works", await try_import("dorsal", [3]) == 1)
+        chk("import of a Duefin backup works", await try_import("duefin", [3]) == 1)
+        chk("import of an older Dorsal backup works", await try_import("dorsal", [5]) == 1)
         chk("import of someone else's file is refused", await try_import("other-app", [4]) == 0)
 
         # ---- own reminder wording (free) ----
