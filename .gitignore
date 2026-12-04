@@ -1,0 +1,24 @@
+# OS and editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# test output and local scratch (may contain test data or absolute paths)
+tests/out/
+*.pdf
+*.png
+!docs/*.png
+__pycache__/
+node_modules/
+*.log
+*.bak
+*_backup.html
+backup*.json
+
+# never commit secrets or local settings
+.env
+.env.*
+*.pem
+*.key
