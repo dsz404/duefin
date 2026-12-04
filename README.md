@@ -1,8 +1,8 @@
-# Dorsal
+# Duefin
 
 A free invoice maker that keeps your data private. Fill in the form, download a PDF. No account, no sign-up, no tracking, and nothing you type leaves your browser.
 
-**Use it:** https://dsz0307.github.io/dorsal/
+**Use it:** https://dsz0307.github.io/duefin/
 
 ## What it does
 

@@ -2,7 +2,7 @@
 
 ## Inter typeface
 
-Dorsal embeds a Latin-only subset of the Inter typeface in `index.html`.
+Duefin embeds a Latin-only subset of the Inter typeface in `index.html`.
 
 Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
 

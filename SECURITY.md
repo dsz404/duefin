@@ -1,6 +1,6 @@
 # Security policy
 
-Dorsal is a single-page tool that runs entirely in your browser. It has no server and sends no data anywhere, so the most useful reports are about things like script injection (XSS) through invoice fields, backup-file import, the PDF output, or anything that would make the page contact another site.
+Duefin is a single-page tool that runs entirely in your browser. It has no server and sends no data anywhere, so the most useful reports are about things like script injection (XSS) through invoice fields, backup-file import, the PDF output, or anything that would make the page contact another site.
 
 ## Reporting a vulnerability
 
